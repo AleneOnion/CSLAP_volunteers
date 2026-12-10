@@ -1,0 +1,25 @@
+---
+title: "example_script"
+format: html
+editor: visual
+---
+
+## Example Script
+
+for future reference I wanted to demonstrate to Abby how the data.sheets.xlsx can interact with each other
+
+```{r libraries}
+library(openxlsx)
+library(tidyverse)
+```
+
+```{r libraries}
+volunteer<-read.xlsx("data_sheets.xlsx",sheet = 1)
+waivers<-read.xlsx("data_sheets.xlsx",sheet = 2)
+training<-read.xlsx("data_sheets.xlsx",sheet = 3)
+primary<-read.xlsx("data_sheets.xlsx",sheet = 4)
+
+olt<-merge(volunteer,waivers,by=c('lake_number','lake_site','first_name','last_name'),all=TRUE)
+olt<-merge(olt,training,by=c('lake_number','lake_site','first_name','last_name'),all=TRUE)
+olt<-merge(olt,primary,by=c('lake_number','lake_site','first_name','last_name'),all=TRUE)
+```
